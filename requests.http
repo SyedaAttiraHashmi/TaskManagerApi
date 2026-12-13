@@ -1,0 +1,53 @@
+@baseUrl = https://localhost:7001
+
+### Get all categories
+GET {{baseUrl}}/api/categories
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish Week 1 mini project",
+  "description": "CRUD API with EF Core and SQL Server",
+  "priority": "High",
+  "dueDate": "2026-12-20T18:00:00Z",
+  "categoryId": 3
+}
+
+### Get tasks (filter + paging)
+GET {{baseUrl}}/api/tasks?isCompleted=false&priority=High&page=1&pageSize=5
+
+### Get one task
+GET {{baseUrl}}/api/tasks/1
+
+### Update a task
+PUT {{baseUrl}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Finish Week 1 mini project and push to GitHub",
+  "description": "Done locally, now pushing",
+  "priority": "High",
+  "dueDate": "2026-12-20T18:00:00Z",
+  "categoryId": 3,
+  "isCompleted": false
+}
+
+### Mark completed
+PATCH {{baseUrl}}/api/tasks/1/complete
+
+### Delete
+DELETE {{baseUrl}}/api/tasks/1
+
+### Validation error (title too short) -> 400
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{ "title": "a" }
+
+### Unknown category -> 404 from middleware
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{ "title": "Bad category", "categoryId": 999 }
